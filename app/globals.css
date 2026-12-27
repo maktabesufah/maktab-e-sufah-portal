@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #194d33;
+  --color-secondary: #2f6b4a;
+  --color-accent: #dbbd7a;
+  --color-accent-soft: #fff9eb;
+  --color-page: #f7f8f5;
+  --color-ink: #17211c;
+  --color-muted: #5f6b64;
+  --color-line: #e3e7e2;
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-error: #b91c1c;
+  --color-info: #1d4ed8;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-urdu: var(--font-nastaliq), serif;
+}
+body { background: var(--color-page); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+img, audio, svg { max-width: 100%; }
+p, td { overflow-wrap: anywhere; }
+input, select, textarea { max-width: 100%; min-width: 0; }
