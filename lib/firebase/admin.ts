@@ -7,11 +7,16 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 // Local: serviceAccount.json in the project folder. Hosting (Vercel): environment variables.
-const credential = () => cert(existsSync("serviceAccount.json") ? "serviceAccount.json" : {
-  projectId: "maktabesufahportal",
-  clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
-  privateKey: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, "\n"),
-});
+const credential = () => {
+  if (existsSync("serviceAccount.json")) return cert("serviceAccount.json");
+  // Easiest on Vercel: the whole key file pasted into one variable.
+  if (process.env.FIREBASE_SERVICE_ACCOUNT) return cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT));
+  return cert({
+    projectId: "maktabesufahportal",
+    clientEmail: process.env.FIREBASE_CLIENT_EMAIL?.trim(),
+    privateKey: process.env.FIREBASE_PRIVATE_KEY?.trim().replace(/^"|",?$/g, "").replace(/\\n/g, "\n"),
+  });
+};
 const app = () => getApps()[0] ?? initializeApp({ credential: credential() });
 export const adminAuth = () => getAuth(app());
 export const db = () => getFirestore(app());

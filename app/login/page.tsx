@@ -20,12 +20,12 @@ export default function Login() {
     try {
       const google = await googleSignIn();
       const res = await post("/api/session", { idToken: google.idToken });
-      if (!res.ok) throw new Error();
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw { code: data.error ?? `server-error-${res.status}` };
       if (data.role) return location.assign(`/${data.role}/dashboard`);
       if (data.pending) setMessage("Your account is waiting for approval.");
       else setAccount(google);
-    } catch { setMessage("Google sign-in did not finish. Please try again."); }
+    } catch (e) { setMessage(`Sign-in failed (${(e as { code?: string }).code ?? "unknown"}).`); }
     finally { setBusy(false); }
   }
 

@@ -16,7 +16,11 @@ export async function POST(req: Request) {
     const res = NextResponse.json({ role: user.role });
     res.cookies.set("__session", await adminAuth().createSessionCookie(idToken, { expiresIn: maxAge * 1000 }), { ...options, maxAge });
     return res;
-  } catch { return NextResponse.json({}, { status: 401 }); }
+  } catch (e) {
+    console.error("Sign-in failed", e); // full detail appears in the server logs only
+    const code = (e as { code?: string }).code;
+    return NextResponse.json({ error: code ?? "server-key-missing-or-invalid" }, { status: 401 });
+  }
 }
 
 export async function DELETE() {
